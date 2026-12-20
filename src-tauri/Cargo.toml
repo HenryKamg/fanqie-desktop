@@ -20,7 +20,6 @@ tauri-plugin-updater = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 tokio = { version = "1", features = ["sync", "time"] }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "gzip", "brotli"] }
 url = "2"
 regex = "1"
 base64 = "0.22"
@@ -32,6 +31,13 @@ sha2 = "0.10"
 flate2 = "1"
 rand = "0.8"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+# macOS 使用钥匙串中受信任的根证书，兼容由企业 CA 签发的 HTTPS 证书。
+[target.'cfg(target_os = "macos")'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "http2", "gzip", "brotli"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "gzip", "brotli"] }
 
 # 安装包体积优先
 [profile.release]

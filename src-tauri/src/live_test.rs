@@ -186,3 +186,13 @@ fn live_段评列表() {
         }
     });
 }
+
+/// 在使用自定义根证书的网络中运行：cargo test --lib live_web_tls -- --ignored
+/// 只验证官网请求能通过 TLS 握手并收到 HTTP 响应，书页内容由全链路测试验证。
+#[test]
+#[ignore]
+fn live_web_tls() {
+    tauri::async_runtime::block_on(async {
+        webapi::web_request("/").await.expect("官网 HTTPS 请求失败");
+    });
+}
